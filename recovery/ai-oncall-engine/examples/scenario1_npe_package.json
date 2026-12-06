@@ -1,0 +1,34 @@
+{
+  "source": "ai-engine",
+  "scenario_type": "java_npe_package",
+  "error_signature": "StudentJobController.java:100:NullPointerException:getPackageLpa",
+  "diagnosis": "NullPointerException unboxing j.getPackageLpa() when job packageLpa is null during minPackage filtering.",
+  "confidence": 0.96,
+  "capability": "apply_known_code_patch",
+  "target_service": "app",
+  "code_patch": {
+    "file_path": "src/main/java/com/placement/controller/StudentJobController.java",
+    "original_snippet": "if (minPackage != null && j.getPackageLpa() < minPackage) {",
+    "patched_snippet": "if (minPackage != null && (j.getPackageLpa() == null || j.getPackageLpa() < minPackage)) {",
+    "line_hint": 100
+  },
+  "evidence": {
+    "stack_trace": "java.lang.NullPointerException: Cannot invoke \"java.lang.Double.doubleValue()\" because the return value of \"com.placement.model.Job.getPackageLpa()\" is null\n\tat com.placement.controller.StudentJobController.browseJobs(StudentJobController.java:100)"
+  },
+  "verify_with_maven": true,
+  "sandbox_test": {
+    "method": "POST",
+    "path": "/REPLACE_WITH_REAL_CAMPUS_PMS_ENDPOINT",
+    "query_params": {},
+    "request_json": {
+      "studentId": "REPLACE_WITH_SANDBOX_TEST_STUDENT_ID"
+    },
+    "headers": {},
+    "failure_status_codes": [
+      500
+    ],
+    "expected_status_codes": [
+      200
+    ]
+  }
+}

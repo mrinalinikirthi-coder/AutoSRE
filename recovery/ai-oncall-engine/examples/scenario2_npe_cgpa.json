@@ -1,0 +1,34 @@
+{
+  "source": "ai-engine",
+  "scenario_type": "java_npe_cgpa",
+  "error_signature": "EligibilityService.java:141:NullPointerException:getMinCgpa",
+  "diagnosis": "NullPointerException unboxing job.getMinCgpa() when minimum CGPA is null during student eligibility evaluation.",
+  "confidence": 0.95,
+  "capability": "apply_known_code_patch",
+  "target_service": "app",
+  "code_patch": {
+    "file_path": "src/main/java/com/placement/service/EligibilityService.java",
+    "original_snippet": "if (student.getCgpa() == null || student.getCgpa() < job.getMinCgpa()) {",
+    "patched_snippet": "if (job.getMinCgpa() != null && (student.getCgpa() == null || student.getCgpa() < job.getMinCgpa())) {",
+    "line_hint": 141
+  },
+  "evidence": {
+    "stack_trace": "java.lang.NullPointerException: Cannot invoke \"java.lang.Double.doubleValue()\" because the return value of \"com.placement.model.Job.getMinCgpa()\" is null\n\tat com.placement.service.EligibilityService.evaluate(EligibilityService.java:141)"
+  },
+  "verify_with_maven": true,
+  "sandbox_test": {
+    "method": "POST",
+    "path": "/REPLACE_WITH_REAL_CAMPUS_PMS_ENDPOINT",
+    "query_params": {},
+    "request_json": {
+      "studentId": "REPLACE_WITH_SANDBOX_TEST_STUDENT_ID"
+    },
+    "headers": {},
+    "failure_status_codes": [
+      500
+    ],
+    "expected_status_codes": [
+      200
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+outbox/
+data/runtime/
+models/
+*.zip
+*_results.jsonl
+
+# Real Campus PMS logs used to build the training set (overrides the root *.log rule)
+!data/real_logs/*.log

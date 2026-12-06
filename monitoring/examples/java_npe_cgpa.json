@@ -1,0 +1,16 @@
+{
+  "incident_id": "example-cgpa-npe-001",
+  "application": "Campus PMS",
+  "incident_type": "java_npe_cgpa",
+  "severity": "critical",
+  "timestamp": "2026-12-04T12:00:00Z",
+  "evidence": {
+    "source_file": "EligibilityService.java",
+    "exception_type": "NullPointerException"
+  },
+  "logs": [
+    "java.lang.NullPointerException: getMinimumCgpa() returned null",
+    "at com.example.EligibilityService.check(EligibilityService.java:31)"
+  ],
+  "source": "monitoring_engine"
+}

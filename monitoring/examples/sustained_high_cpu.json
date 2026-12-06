@@ -1,0 +1,17 @@
+{
+  "incident_id": "example-cpu-001",
+  "application": "Campus PMS",
+  "incident_type": "sustained_high_cpu",
+  "severity": "critical",
+  "timestamp": "2026-12-04T12:00:00Z",
+  "evidence": {
+    "container": "app",
+    "cpu_usage_percent": 96.5,
+    "threshold_percent": 90.0,
+    "sustained_duration_seconds": 120.0,
+    "container_status": "running",
+    "app_memory_usage_percent": 54.2
+  },
+  "logs": [],
+  "source": "monitoring_engine"
+}

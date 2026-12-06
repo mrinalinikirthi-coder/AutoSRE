@@ -1,0 +1,20 @@
+{
+  "incident_id": "example-mysql-001",
+  "application": "Campus PMS",
+  "incident_type": "mysql_connection_failure",
+  "severity": "critical",
+  "timestamp": "2026-12-04T12:00:00Z",
+  "evidence": {
+    "database_service": "db",
+    "database_container": {
+      "name": "db",
+      "status": "exited",
+      "health": "not_configured"
+    },
+    "application_database_error_detected": true
+  },
+  "logs": [
+    "com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure"
+  ],
+  "source": "monitoring_engine"
+}

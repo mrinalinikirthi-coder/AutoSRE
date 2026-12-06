@@ -1,0 +1,16 @@
+{
+  "source": "ai-engine",
+  "scenario_type": "mysql_connection_failure",
+  "error_signature": "MYSQL_CONNECTION_FAILURE:db:3306",
+  "diagnosis": "Spring Boot HikariPool cannot acquire JDBC connections from db:3306; inspect db container and restart db without touching mysql_data volume if unhealthy.",
+  "confidence": 0.88,
+  "capability": "restart_database",
+  "target_service": "db",
+  "parameters": {
+    "check_http_after_restart": true
+  },
+  "evidence": {
+    "db_error": "com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure",
+    "log_excerpt": "HikariPool-1 - Exception during pool initialization."
+  }
+}

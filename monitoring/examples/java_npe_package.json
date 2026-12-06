@@ -1,0 +1,16 @@
+{
+  "incident_id": "example-package-npe-001",
+  "application": "Campus PMS",
+  "incident_type": "java_npe_package",
+  "severity": "critical",
+  "timestamp": "2026-12-04T12:00:00Z",
+  "evidence": {
+    "source_file": "StudentJobController.java",
+    "exception_type": "NullPointerException"
+  },
+  "logs": [
+    "java.lang.NullPointerException: Cannot invoke getPackage() because package is null",
+    "at com.example.StudentJobController.create(StudentJobController.java:42)"
+  ],
+  "source": "monitoring_engine"
+}

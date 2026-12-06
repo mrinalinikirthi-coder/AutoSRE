@@ -1,0 +1,17 @@
+{
+  "source": "ai-engine",
+  "scenario_type": "sustained_high_cpu",
+  "error_signature": "SUSTAINED_HIGH_CPU:app:>=90pct:120s",
+  "diagnosis": "App container sustained >=90% CPU for 120s; proposing controlled app-only restart to restore responsiveness while flagging root cause for code profiling.",
+  "confidence": 0.84,
+  "capability": "restart_app",
+  "target_service": "app",
+  "parameters": {
+    "check_http_after_restart": true
+  },
+  "evidence": {
+    "cpu_percent": 94.5,
+    "cpu_duration_seconds": 125,
+    "log_excerpt": "High CPU sustained across 120s monitoring window on service app"
+  }
+}

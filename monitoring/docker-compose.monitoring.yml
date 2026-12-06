@@ -1,0 +1,22 @@
+services:
+  autosre-monitoring:
+    build: .
+    container_name: autosre-monitoring
+    env_file:
+      - .env
+    ports:
+      - "8001:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Hackathon convenience: SDK uses this socket only for inspect/stats/log reads.
+      # Docker socket access is powerful; do not expose this service to untrusted networks.
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    networks:
+      - campus-pms
+
+networks:
+  campus-pms:
+    external: true
+    name: ${CAMPUS_PMS_NETWORK:-campus-pms-java-project_default}
