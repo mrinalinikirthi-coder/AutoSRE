@@ -128,13 +128,13 @@ The system is designed to avoid unrestricted execution of AI-generated commands.
 | Database | MySQL 8 |
 | Containerization | Docker, Docker Compose |
 | Monitoring Engine | Python, FastAPI, Docker SDK |
-| AI Investigation Engine | Python, FastAPI, Qwen2.5-Coder, LoRA, Rules Backend |
+| AI Investigation Engine | Python, FastAPI, Qwen2.5-Coder, Rules Backend |
 | Recovery Engine | Python, FastAPI, Docker SDK |
 | Dashboard | Python, HTML, CSS, JavaScript |
 | Testing | Pytest |
 | Version Control | Git, GitHub |
 
-**Hackathon demonstration:** The deterministic rules backend is used for the AI investigation workflow. Qwen2.5-Coder and LoRA support are included as model-related components of the project.
+**Hackathon demonstration:** The deterministic rules backend is used for the AI investigation workflow. Qwen2.5-Coder support is included as model-related components of the project.
 
 ## 8. Repository Structure
 
